@@ -1,5 +1,12 @@
 # Northstar Retail Group | Fireworks internal QBR
 
+
+## Hosted dashboard
+
+[Open Deliverable 1 — Internal QBR dashboard](https://bkv2007.github.io/fireworks-ai-home-assignment-bkv/deliverable-1/) (available after GitHub Pages is enabled and deployment succeeds).
+
+This demo contains synthetic case-study data. GitHub Pages is public; share only if permitted by the assignment provider.
+
 Deliverable 1 of the AI Deployment Strategist take-home. One static HTML application with Account Management, Engineering and Leadership persona tabs. The customer-facing dashboard and executive EBR are not included in this iteration.
 
 ## Run locally

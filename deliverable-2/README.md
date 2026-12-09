@@ -10,7 +10,7 @@ No login, API key, external library or CSV upload is required for the hosted dem
 2. Switch between **VP of Customer Experience** and **VP of Engineering**. Each view provides six actionable insights and six selectable daily charts.
 3. Change the date sliders or use the reporting-period presets; hover or keyboard-focus chart points for daily values and notes.
 4. Optionally enter a proposed monthly usage budget and review the 30-day normalized spend pace in the CX insight. No approved budget was provided.
-5. Review joint risks, the four illustrative brand opportunities, pilot steps and next actions. Filter by proposed brand next step or joint owner.
+5. Review joint risks and the editable TCO comparison. Compare equivalent four-brand scope with independent versus shared AI foundations; adjust the hypothetical tool, integration, evaluation, monitoring, inference and transition costs. Review optional pilot steps and next actions. Filter by proposed brand next step or joint owner.
 6. Review measurement methodology and caveats. See [DESIGN.md](DESIGN.md).
 
 ## Run locally
@@ -34,4 +34,4 @@ Alternatively download and extract the repository ZIP and open a terminal in del
 
 ## Known limitations
 
-The case-reported improvements have no supplied pre-deployment baselines. Averages of daily percentiles are not pooled percentiles. Daily quality and CX sample counts are unavailable; notes are not a complete incident log. Budget is user-entered and hypothetical; normalized spend pace is not a forecast or total cost. Brand profiles and joint actions are illustrative and fixed to the original case; alternate CSVs change measured KPIs, not case narrative or planning sections. No authentication or persistence; use synthetic data only. The customer application does not include private account assessments or proprietary commercial data; the public case-study repository is not an access-controlled deployment.
+The case-reported improvements have no supplied pre-deployment baselines. Averages of daily percentiles are not pooled percentiles. Daily quality and CX sample counts are unavailable; notes are not a complete incident log. Budget is user-entered and hypothetical; normalized spend pace is not a forecast or total cost. The TCO comparison uses editable hypothetical costs at equal usage, not measured or guaranteed savings; no actual customer tool or labor contracts were supplied. Brand profiles and joint actions are illustrative and fixed to the original case; alternate CSVs change measured KPIs, not case narrative or planning sections. No authentication or persistence; use synthetic data only. The customer application does not include private account assessments or proprietary commercial data; the public case-study repository is not an access-controlled deployment.

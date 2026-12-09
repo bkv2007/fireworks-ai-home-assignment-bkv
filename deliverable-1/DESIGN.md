@@ -22,7 +22,20 @@ Sum request, token, ticket and spend counts. Automation = summed automated Tier-
 
 ## Assumptions, risks and decisions
 
-All four brands and their properties are illustrative. Pipeline stages, relative confidence and ranking are proposed judgments based on volume, knowledge maturity, operating readiness and policy complexity, not actual customer commitments. Willow & Thread leads with the largest volume and well-structured knowledge. VoltEdge is next in discovery with technical compatibility/warranty risks; Haven & Hearth has data preparation needs; TrailForge has limited documentation. The two observed technical risks reflect operational notes, not a completed root-cause analysis; cross-brand readiness is inferred. Actions have proposed role-based owners and dates relative to the synthetic period. No invented commercial assumptions are presented as verified facts; actual margins, renewal probabilities, staffing and sentiment remain unknown. No unsupported budget forecast.
+All four brands and their properties are illustrative. Pipeline stages, relative confidence and ranking follow the illustrative scoring model below, not actual customer commitments. Willow & Thread leads with the largest volume and well-structured knowledge. VoltEdge is next in discovery with technical compatibility/warranty risks; Haven & Hearth has data preparation needs; TrailForge has limited documentation. The two observed technical risks reflect operational notes, not a completed root-cause analysis; cross-brand readiness is inferred. Actions have proposed role-based owners and dates relative to the synthetic period. No invented commercial assumptions are presented as verified facts; actual margins, renewal probabilities, staffing and sentiment remain unknown. No unsupported budget forecast.
+
+### Expansion pipeline prioritization
+
+Score = 0.40 × volume + 0.30 × operating maturity + 0.20 × knowledge readiness + 0.10 × catalog simplicity. All factors are normalized to 0–100. Volume is relative to the largest brand (120,000 monthly interactions). Operating maturity: High=100, Medium=70, Medium-low=40. Knowledge readiness: well structured/extensive documentation=100, partially structured=60, limited=30. Catalog simplicity: Medium complexity=100, High=60, Very high=30. These are illustrative scoring rules, selected to balance opportunity and execution readiness.
+
+| Brand | Monthly support volume | Share | Volume score | Maturity | Knowledge | Simplicity | Weighted score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Willow & Thread | 120,000 | 39.3% | 100 | 100 | 100 | 60 | 96.0 |
+| VoltEdge | 90,000 | 29.5% | 75 | 100 | 100 | 30 | 83.0 |
+| Haven & Hearth | 60,000 | 19.7% | 50 | 70 | 60 | 60 | 59.0 |
+| TrailForge | 35,000 | 11.5% | 29.2 | 40 | 30 | 100 | 39.7 |
+
+Example: Willow & Thread = 40 + 30 + 20 + 6 = 96.0. Rank by unrounded score. Thresholds: ≥90 pilot candidate/high relative confidence; 55–<90 discovery/medium; <55 qualification/lower. Scores are decision-support indices, not probabilities of closing. No expansion revenue or automation forecast is implied; 305,000 is illustrative total support demand, not Tier-1 volume. All weights, mappings, brand inputs and thresholds are assumptions. The operational account-health score is unchanged.
 
 ### Additional illustrative planning assumptions
 
@@ -30,7 +43,6 @@ All four brands and their properties are illustrative. Pipeline stages, relative
 |---|---|---|---|
 | Support burden | 12 reactive staff-hours in the original reporting month | Three recorded operational notes × four assumed combined staff-hours per note. Notes are not a full incident log; actual hours, ticket volume and routine support effort are unknown. The estimate is fixed to the original month, not date-filtered. | Support lead to validate effort and assign pilot support coverage by September 11, 2026 (proposed). |
 | Competitive risk | Medium (qualitative) | Assume the technical champion reported that Together AI and Baseten participated in the original RFP; multi-brand expansion could reopen evaluation around cost, tail latency and deployment flexibility. The RFP shortlist and champion feedback are invented scenario details, not verified evidence. Active evaluation and renewal timing remain unknown. | Account lead to verify the shortlist, agree benchmark criteria with the champion and confirm renewal milestones by September 10, 2026 (proposed). |
-
 | Relationship health / stakeholder coverage | AMBER; 3 of 5 role groups engaged (60%) | Illustrative stakeholder map below; positive flagship sponsorship but gaps in expansion decision-making. No actual contact, sentiment or engagement data supplied. | Account lead to validate sponsor support, secure procurement introduction and identify four brand owners by September 9, 2026 (proposed). |
 
 #### Illustrative stakeholder map

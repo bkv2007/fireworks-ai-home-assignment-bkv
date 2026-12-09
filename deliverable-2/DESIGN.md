@@ -22,11 +22,26 @@ Thirty-one records cover August 1–31, 2026. The source reports operational obs
 
 ## Expansion and joint execution
 
-The four illustrative profiles retain the same volume, product complexity, voice, policy and knowledge assumptions used in the case: Willow & Thread (120,000 contacts), VoltEdge (90,000), Haven & Hearth (60,000), TrailForge (35,000). Total 305,000 all-support contacts/month; Willow & Thread represents 120,000 / 305,000 = 39.3%. Start discovery there because of volume and structured knowledge; no assumed automation rate or revenue forecast. Suggested architecture: reusable flagship model as starting point, brand-specific system prompts, separately scoped retrieval and access controls, evaluation sets and telemetry. Validate quality, latency, cost and handoff before scale. Owners and dates are proposed against the August reporting anchor. Decisions remain joint.
+The four illustrative profiles retain the same volume, product complexity, voice, policy and knowledge assumptions used in the case: Willow & Thread (120,000 contacts), VoltEdge (90,000), Haven & Hearth (60,000), TrailForge (35,000). Total 305,000 all-support contacts/month; Willow & Thread represents 120,000 / 305,000 = 39.3%. If Northstar wishes to explore a shared foundation and the value case supports proceeding, consider Willow & Thread for pilot discovery because of volume and structured knowledge; no assumed automation rate or revenue forecast. Suggested architecture: reusable flagship model as starting point, brand-specific system prompts, separately scoped retrieval and access controls, evaluation sets and telemetry. Validate quality, latency, cost and handoff before scale. Owners and dates are proposed against the August reporting anchor. Decisions remain joint.
+
+## Joint TCO and tool rationalization assessment
+
+A like-for-like four-additional-brand comparison, independent deployments versus shared foundation. All figures are editable hypothetical monthly USD costs; none represents verified Northstar expenses. Existing brand service desks remain in place. Retain brand-specific prompts, data access, retrieval, evaluation and controls. Consolidate only overlapping AI tooling, integration patterns, evaluation infrastructure and monitoring after validation.
+
+| Monthly modeled category | Independent | Shared |
+|---|---:|---:|
+| Overlapping AI tooling | $1,600 | $1,200 |
+| Integration and catalog upkeep | $2,400 | $1,600 |
+| Evaluation and governance | $2,000 | $1,400 |
+| Monitoring and operations | $1,200 | $800 |
+| Equal inference allowance (not a forecast) | $2,500 | $2,500 |
+| Total | $9,700 | $7,500 |
+
+Monthly savings = independent minus shared = $2,200 (22.7% of independent). Annual recurring savings = $26,400. Assumed one-time shared transition cost = $8,000; first-year net savings = $18,400 (15.8% of independent annual cost); simple payback = 3.6 months. No discount, workforce savings, actual contract costs or overlapping savings are assumed. This is modeled scope, not comprehensive actual TCO; unfavorable assumptions may reverse savings. Compare actual tools, costs, coverage, contract constraints, isolation, quality and latency together before Northstar decides whether to proceed. No sales commitment or mandated expansion.
 
 ## Interaction and tradeoffs
 
-Date sliders, presets, chart selectors, CSV upload and budget input affect selected metrics or scenario context. Fixed case narrative, proposed expansion and joint actions remain independent of filters. Brand and joint-owner filters affect only their tables. The static app needs no package dependencies or backend. Responsive layouts, readable chart labels and keyboard-accessible controls support review. No internal dashboard data is imported at runtime; only the synthetic CSV is shared.
+Date sliders, presets, chart selectors, CSV upload and budget input affect selected metrics or scenario context. Editable TCO inputs update both executive insights and the shared cost comparison; they are independent of reporting dates. Fixed case narrative, proposed expansion and joint actions remain independent of filters. Brand and joint-owner filters affect only their tables. The static app needs no package dependencies or backend. Responsive layouts, readable chart labels and keyboard-accessible controls support review. No internal dashboard data is imported at runtime; only the synthetic CSV is shared.
 
 ## Screenshots and validation
 

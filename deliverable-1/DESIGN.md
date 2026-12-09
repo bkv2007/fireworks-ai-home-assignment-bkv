@@ -22,7 +22,16 @@ Sum request, token, ticket and spend counts. Automation = summed automated Tier-
 
 ## Assumptions, risks and decisions
 
-All four brands and their properties are illustrative. Pipeline stages, relative confidence and ranking are proposed judgments based on volume, knowledge maturity, operating readiness and policy complexity, not actual customer commitments. Willow & Thread leads with the largest volume and well-structured knowledge. VoltEdge is next in discovery with technical compatibility/warranty risks; Haven & Hearth has data preparation needs; TrailForge has limited documentation. The two observed technical risks reflect operational notes, not a completed root-cause analysis; cross-brand readiness is inferred. Actions have proposed role-based owners and dates relative to the synthetic period. No fabricated margins, competitive threats, renewal probabilities, staffing or sentiment. No unsupported budget forecast.
+All four brands and their properties are illustrative. Pipeline stages, relative confidence and ranking are proposed judgments based on volume, knowledge maturity, operating readiness and policy complexity, not actual customer commitments. Willow & Thread leads with the largest volume and well-structured knowledge. VoltEdge is next in discovery with technical compatibility/warranty risks; Haven & Hearth has data preparation needs; TrailForge has limited documentation. The two observed technical risks reflect operational notes, not a completed root-cause analysis; cross-brand readiness is inferred. Actions have proposed role-based owners and dates relative to the synthetic period. No fabricated actual margins, named competitive threats, renewal probabilities, staffing or sentiment. No unsupported budget forecast.
+
+### Additional illustrative planning assumptions
+
+| Topic | Assumption | Basis and caveat | Mitigation |
+|---|---|---|---|
+| Support burden | 12 reactive staff-hours in the original reporting month | Three recorded operational notes × four assumed combined staff-hours per note. Notes are not a full incident log; actual hours, ticket volume and routine support effort are unknown. The estimate is fixed to the original month, not date-filtered. | Support lead to validate effort and assign pilot support coverage by September 11, 2026 (proposed). |
+| Competitive risk | Medium (qualitative) | Multi-brand expansion may reopen platform evaluation, including other inference providers or internal alternatives. No active competitive process, named competitor or renewal threat is verified. | Account lead to confirm buying criteria, alternatives and renewal milestones by September 10, 2026 (proposed). |
+
+Both assumptions are displayed in the persona insight cards and shared dependencies. Neither enters the operational-health score. The three priority risks remain based on observed technical events and inferred execution readiness.
 
 ## Audience separation
 
@@ -30,4 +39,4 @@ This internal view deliberately retains speculative pipeline confidence, interna
 
 ## Screenshots
 
-See `screenshots/` for the three persona views captured at the full reporting range. The dashboard is responsive and all charts and tabs use shared CSV data.
+Screenshot refresh and repository upload are pending following the insight updates. The dashboard is responsive and all charts and tabs use shared CSV data.

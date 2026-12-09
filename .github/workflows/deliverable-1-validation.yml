@@ -1,0 +1,43 @@
+name: Deliverable 1 browser validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'deliverable-1/app.js'
+      - 'deliverable-1/index.html'
+      - 'deliverable-1/style.css'
+      - 'deliverable-1/fireworks_internal_qbr.html'
+      - 'deliverable-1/data/**'
+      - 'deliverable-1/validate.py'
+      - '.github/workflows/deliverable-1-validation.yml'
+permissions:
+  contents: write
+concurrency:
+  group: deliverable-1-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python deliverable-1/validate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deliverable-1-screenshots
+          path: deliverable-1/screenshots/
+      - name: Commit validated screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deliverable-1/screenshots/
+          if ! git diff --cached --quiet; then
+            git commit -m "Deliverable 1: refresh validated dashboard screenshots"
+            git push origin HEAD:main
+          fi

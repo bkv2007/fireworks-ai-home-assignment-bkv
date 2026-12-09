@@ -1,0 +1,33 @@
+# Internal QBR design — Deliverable 1
+
+Audience: Fireworks account management, engineering and leadership. One shared account summary and three selectable persona views each provide six actionable insights. The shared register contains the top three risks, four-brand expansion pipeline, dependencies, decisions and owners/dates. Each persona has six metric charts with metric selectors. Controls are keyboard-accessible HTML inputs. Line charts reveal temporal drift and operational notes; cards communicate selected-period summaries; tables support accountability and pipeline comparison. The full-month reporting anchor is August 31, 2026. Dates in the proposed action plan are scenario dates, not real commitments.
+
+## Operational health methodology
+
+Weighted average of five dimensions (0–100), with each input linearly normalized between zero-score and full-score thresholds and clipped to 0–100. Lower-is-better metrics reverse direction. Reliability and quality are the mean of two equally weighted normalized inputs. Healthy >=80, watch >=60 and <80, at risk <60. All thresholds are illustrative planning targets, not SLAs or historical benchmarks.
+
+| Dimension | Weight | Zero score | Full score |
+|---|---:|---|---|
+| Adoption | 20% | 50% automation | 70% automation |
+| Cost efficiency | 15% | $2.50/1k requests | $1.50/1k requests |
+| Reliability | 25% | 99.5% availability; 2% errors | 99.9% availability; 0.5% errors |
+| Latency | 20% | 2500 ms mean daily P95 | 1500 ms mean daily P95 |
+| Quality | 20% | 85% grounding; 85% evaluation pass | 97% grounding; 95% evaluation pass |
+
+Operational proxy only: budget, stakeholder coverage, contract, renewal, competition and costs/margin are unknown, not scored or imputed. This avoids false precision.
+
+## Metric definitions
+
+Sum request, token, ticket and spend counts. Automation = summed automated Tier-1 tickets / summed Tier-1 tickets. Cost per 1k requests = spend / requests x 1000. Error rates weighted by requests, assuming requests are the daily denominator. Availability, P50/P95, grounding, evaluation pass, escalation, AHT and CSAT use arithmetic daily means because underlying distributions or denominators are unavailable. Trend comparison = first vs last nonoverlapping groups of up to seven days. Chart points show daily metrics; daily automation is recomputed from counts. Notes are not a full incident log. Business outcome claims (70% coverage, 35% AHT reduction, +12 points CSAT) are assignment narrative rather than independently calculated baseline comparisons.
+
+## Assumptions, risks and decisions
+
+All four brands and their properties are illustrative. Pipeline stages, relative confidence and ranking are proposed judgments based on volume, knowledge maturity, operating readiness and policy complexity, not actual customer commitments. Willow & Thread leads with the largest volume and well-structured knowledge. VoltEdge is next in discovery with technical compatibility/warranty risks; Haven & Hearth has data preparation needs; TrailForge has limited documentation. The two observed technical risks reflect operational notes, not a completed root-cause analysis; cross-brand readiness is inferred. Actions have proposed role-based owners and dates relative to the synthetic period. No fabricated margins, competitive threats, renewal probabilities, staffing or sentiment. No unsupported budget forecast.
+
+## Audience separation
+
+This internal view deliberately retains speculative pipeline confidence, internal blockers, competitive/renewal unknowns, staffing and margin questions. The planned customer-facing view will exclude these judgments and focus on verified outcomes, operational transparency, joint risks and next steps. No customer-facing dashboard or EBR is delivered in this iteration.
+
+## Screenshots
+
+See `screenshots/` for the three persona views captured at the full reporting range. The dashboard is responsive and all charts and tabs use shared CSV data.

@@ -31,7 +31,21 @@ All four brands and their properties are illustrative. Pipeline stages, relative
 | Support burden | 12 reactive staff-hours in the original reporting month | Three recorded operational notes × four assumed combined staff-hours per note. Notes are not a full incident log; actual hours, ticket volume and routine support effort are unknown. The estimate is fixed to the original month, not date-filtered. | Support lead to validate effort and assign pilot support coverage by September 11, 2026 (proposed). |
 | Competitive risk | Medium (qualitative) | Assume the technical champion reported that Together AI and Baseten participated in the original RFP; multi-brand expansion could reopen evaluation around cost, tail latency and deployment flexibility. The RFP shortlist and champion feedback are invented scenario details, not verified evidence. Active evaluation and renewal timing remain unknown. | Account lead to verify the shortlist, agree benchmark criteria with the champion and confirm renewal milestones by September 10, 2026 (proposed). |
 
-Both assumptions are displayed in the persona insight cards and shared dependencies. Neither enters the operational-health score. The three priority risks remain based on observed technical events and inferred execution readiness.
+| Relationship health / stakeholder coverage | AMBER; 3 of 5 role groups engaged (60%) | Illustrative stakeholder map below; positive flagship sponsorship but gaps in expansion decision-making. No actual contact, sentiment or engagement data supplied. | Account lead to validate sponsor support, secure procurement introduction and identify four brand owners by September 9, 2026 (proposed). |
+
+#### Illustrative stakeholder map
+
+| Stakeholder group | Role | Assumed engagement | Proposed engagement cadence |
+|---|---|---|---|
+| VP Customer Experience | Business sponsor | Supportive / engaged | Monthly value review |
+| VP Engineering | Technical sponsor | Supportive / engaged | Monthly technical review |
+| Director of CX Engineering | Technical champion | Engaged | Weekly working session |
+| Procurement / Finance | Commercial approver | Not yet engaged | Introduction before pilot approval |
+| Four additional brand owners | Operational decision-makers | Not yet engaged | Discovery with each brand |
+
+Coverage = engaged role groups / five designated role groups; the four brand owners constitute one group. AMBER is a qualitative scenario judgment, not a measured relationship score. Engagement, sentiment and meeting cadence are assumed or proposed, not historical facts.
+
+All assumptions are displayed in the persona insight cards and shared dependencies. None enters the operational-health score. The three priority risks remain based on observed technical events and inferred execution readiness.
 
 ## Audience separation
 

@@ -1,0 +1,37 @@
+# Deliverable 2 — Northstar customer success dashboard
+
+**[Open the customer dashboard](https://bkv2007.github.io/fireworks-ai-home-assignment-bkv/deliverable-2/)**
+
+No login, API key, external library or CSV upload is required for the hosted demo. The default dataset is the supplied 31 daily flagship records.
+
+## Reviewer quick start
+
+1. Review the case-reported outcomes and the twelve selected-period KPIs. The outcome claims are separate from CSV measurements.
+2. Switch between **VP of Customer Experience** and **VP of Engineering**. Each view provides six actionable insights and six selectable daily charts.
+3. Change the date sliders or use the reporting-period presets; hover or keyboard-focus chart points for daily values and notes.
+4. Optionally enter a proposed monthly usage budget and review the 30-day normalized spend pace in the CX insight. No approved budget was provided.
+5. Review joint risks, the four illustrative brand opportunities, pilot steps and next actions. Filter by proposed brand next step or joint owner.
+6. Review measurement methodology and caveats. See [DESIGN.md](DESIGN.md).
+
+## Run locally
+
+Requirements: Python 3.10+ standard-library HTTP server; Chrome/Edge 120+ or Firefox 120+; Git optional. No package installation, backend, environment variables or credentials.
+
+```sh
+git clone https://github.com/bkv2007/fireworks-ai-home-assignment-bkv.git
+cd fireworks-ai-home-assignment-bkv/deliverable-2
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Alternatively download and extract the repository ZIP and open a terminal in deliverable-2. On Windows use `py` instead of `python` if necessary. Open http://localhost:8000/ and select either persona. Ctrl+C stops the server. For offline review, open `fireworks_customer_qbr.html` directly; it embeds the same logic, styling and CSV.
+
+## Data and source
+
+- `index.html`, `style.css`, `app.js`: separate customer-facing static application.
+- `data/northstar_flagship_30_day_metrics.csv`: supplied synthetic flagship data; retain headers for alternate CSV uploads.
+- `fireworks_customer_qbr.html`: self-contained offline version.
+- `DESIGN.md`: metric formulas, assumptions, audience and limitations.
+
+## Known limitations
+
+The case-reported improvements have no supplied pre-deployment baselines. Averages of daily percentiles are not pooled percentiles. Daily quality and CX sample counts are unavailable; notes are not a complete incident log. Budget is user-entered and hypothetical; normalized spend pace is not a forecast or total cost. Brand profiles and joint actions are illustrative and fixed to the original case; alternate CSVs change measured KPIs, not case narrative or planning sections. No authentication or persistence; use synthetic data only. The customer application does not include private account assessments or proprietary commercial data; the public case-study repository is not an access-controlled deployment.

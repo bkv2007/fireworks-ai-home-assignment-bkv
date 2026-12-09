@@ -17,3 +17,9 @@ Northstar Retail Group — AI Deployment Strategist case study.
 For offline or local review, follow the [setup and run instructions](deliverable-1/README.md). The [dashboard design and score methodology](deliverable-1/DESIGN.md) describes the calculations, assumptions and limitations.
 
 All Northstar data in this case study is synthetic; proposed brand profiles and expansion plans are illustrative.
+
+## Deliverable 2 — Customer-Facing Account Health Dashboard
+
+**[Launch the customer-facing dashboard](https://bkv2007.github.io/fireworks-ai-home-assignment-bkv/deliverable-2/)**
+
+Switch between VP of Customer Experience and VP of Engineering, explore reported outcomes and selected-period metrics, enter a proposed monthly budget, review joint risks and the expansion plan. No installation or login required. See [setup and run instructions](deliverable-2/README.md) and [design methodology](deliverable-2/DESIGN.md).

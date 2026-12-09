@@ -1,0 +1,28 @@
+name: Submission source export
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/submission-source-export.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export dashboard source
+        run: |
+          mkdir -p submission-source
+          for d in deliverable-1 deliverable-2; do
+            mkdir -p "submission-source/$d/data"
+            cp "$d/index.html" "$d/style.css" "$d/app.js" "$d/README.md" "$d/DESIGN.md" "$d/"fireworks*.html "submission-source/$d/"
+            cp "$d/data/northstar_flagship_30_day_metrics.csv" "submission-source/$d/data/"
+          done
+          cp README.md submission-source/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: submission-source
+          path: submission-source/
+          retention-days: 7

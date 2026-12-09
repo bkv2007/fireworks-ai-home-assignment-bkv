@@ -59,6 +59,22 @@ Coverage = engaged role groups / five designated role groups; the four brand own
 
 All assumptions are displayed in the persona insight cards and shared dependencies. None enters the operational-health score. The three priority risks remain based on observed technical events and inferred execution readiness.
 
+### Renewal, support economics and staffing (illustrative)
+
+- **Renewal:** Medium qualitative risk. Assume a 12-month contract from August 1, 2026 to July 31, 2027; proposed 90-day renewal-planning start May 2, 2027. Positive adoption and assumed sponsorship are offset by procurement coverage gaps and assumed competitive history. No actual contract term, renewal date or probability was provided.
+- **Staffing:** 12 reactive staff-hours per original month = 0.075 FTE-month at an assumed 160 productive hours per FTE-month. Reserve 20 additional staff-hours for pilot discovery, one-time and outside flagship costs. Validate actual workload, coverage and routine support.
+
+| Original reporting month scenario | Calculation | Illustrative amount |
+|---|---|---:|
+| Usage revenue proxy | Supplied usage spend; assume fully billable, no discounts or credits | $1213.12 |
+| Inference COGS | 45% × usage proxy | $545.90 |
+| Inference-only margin | 1 − 45% | 55% |
+| Reactive support cost | 12 staff-hours × $75 loaded hourly cost | $900.00 |
+| Contribution after reactive support | Usage proxy − inference COGS − reactive support | $-232.78 |
+| Contribution margin after reactive support | Contribution ÷ usage proxy | -19.2% |
+
+This is a sensitivity scenario, not actual Fireworks revenue, cost, gross margin or profitability. Routine support, overhead, credits, and other costs are excluded; negative contribution is a reason to validate cost-to-serve, not a claim the account is unprofitable. The fixed original-month scenario does not change with date filters or alternate CSVs. None of these inputs changes the operational health score. Finance and Support Lead validate commercial terms, labor rate, actual workload and capacity by September 11, 2026; Account Lead validates renewal details by September 10, 2026 (proposed).
+
 ## Audience separation
 
 This internal view deliberately retains speculative pipeline confidence, internal blockers, competitive/renewal unknowns, staffing and margin questions. The planned customer-facing view will exclude these judgments and focus on verified outcomes, operational transparency, joint risks and next steps. No customer-facing dashboard or EBR is delivered in this iteration.

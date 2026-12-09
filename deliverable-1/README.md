@@ -79,7 +79,7 @@ deliverable-1/
 See [DESIGN.md](DESIGN.md) for the detailed health score, definitions and assumptions.
 
 - The health score is an illustrative operational proxy, not a contractual SLA or full commercial health rating.
-- Budget, relationship, renewal, actual support burden, competitive context, staffing and cost/margin inputs are unavailable. The dashboard labels two illustrative planning assumptions: 12 reactive staff-hours for the original month (three recorded notes × four assumed staff-hours) and Medium competitive risk. Neither assumption affects the operational-health score.
+- Budget, relationship, renewal, actual support burden, competitive context, staffing and cost/margin inputs are unavailable. The dashboard labels two illustrative planning assumptions: 12 reactive staff-hours for the original month (three recorded notes × four assumed staff-hours) and Medium competitive risk (assumed original RFP participation by Together AI and Baseten, attributed to fictional technical-champion feedback). The RFP and champion feedback are illustrative, not supplied evidence. Neither assumption affects the operational-health score.
 - Daily latency percentiles are averaged, not pooled into a period percentile. Inference spend is not total cost or revenue.
 - Reported business outcomes lack supplied pre-deployment baselines.
 - Brand profiles, pipeline stages, confidence, proposed owners and target dates are illustrative rather than customer commitments.

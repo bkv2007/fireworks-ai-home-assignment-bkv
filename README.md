@@ -1,14 +1,19 @@
-# Fireworks AI Home Assignment
+# Fireworks AI | Home Assignment
 
+Northstar Retail Group — AI Deployment Strategist case study.
 
-## Hosted dashboard
+## Deliverable 1 — Internal QBR Dashboard
 
-[Open Deliverable 1 — Internal QBR dashboard](https://bkv2007.github.io/fireworks-ai-home-assignment-bkv/deliverable-1/) (available after GitHub Pages is enabled and deployment succeeds).
+**[Launch the interactive dashboard](https://bkv2007.github.io/fireworks-ai-home-assignment-bkv/deliverable-1/)**
 
-This demo contains synthetic case-study data. GitHub Pages is public; share only if permitted by the assignment provider.
+### Reviewer quick start
 
-## Deliverable 1 — Internal QBR dashboard
+1. Open the dashboard link above in Chrome, Edge or Firefox.
+2. The supplied synthetic dataset loads automatically. No installation, login, API key or file upload is required.
+3. Select Account Management, Engineering or Leadership to review the six insights for that persona.
+4. Adjust the date-range sliders or select a reporting-period preset. The operational KPIs, charts and health score update for the selected period.
+5. Review the shared risk register, four-brand expansion pipeline, dependencies, decisions and action tracker.
 
-[Dashboard setup and run instructions](deliverable-1/README.md) · [Design and scoring methodology](deliverable-1/DESIGN.md) · [Standalone dashboard](deliverable-1/fireworks_internal_qbr.html)
+For offline or local review, follow the [setup and run instructions](deliverable-1/README.md). The [dashboard design and score methodology](deliverable-1/DESIGN.md) describes the calculations, assumptions and limitations.
 
-Synthetic Northstar Retail Group case study. Deliverables 2 and 3 are not included yet.
+All Northstar data in this case study is synthetic; proposed brand profiles and expansion plans are illustrative.

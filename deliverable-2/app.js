@@ -94,14 +94,14 @@ function customerInsights(r){
     ["Business value realization",`${a} of selected-period Tier-1 tickets automated (${fmt(sum(r,"automated_tier1_tickets"))} tickets). The original case reports 35% lower handle time and +12 CSAT points.`, "Agree pre-launch baseline definitions and survey denominators to validate the reported improvements."],
     ["Automation & adoption",`${fmt(sum(r,"requests"))} inference requests across ${r.length} reporting days. Automation: ${autoChange} Request volume: ${windowComparison(r,"requests")}`, "Review remaining high-volume Tier-1 intents and confirm which can safely be automated."],
     ["Customer experience",`Average handle time ${effort} minutes; CSAT ${cs} points. Handle time: ${windowComparison(r,"avg_handle_time_min")} CSAT: ${cChange}`, "Validate ticket mix and survey response counts; protect the human handoff experience."],
-    ["Answer quality & escalations",`Grounding ${pct(avg(r,"grounded_answer_rate_pct"))}; evaluation pass ${pct(avg(r,"quality_eval_pass_rate_pct"))}; escalation ${pct(avg(r,"escalation_rate_pct"))}. Escalation: ${windowComparison(r,"escalation_rate_pct",avg,"points")}`, "Review sampled escalations and return-policy answers jointly; do not infer that every non-escalated answer was correct."],
+    ["Answer quality & escalations",`Grounding ${pct(avg(r,"grounded_answer_rate_pct"))}; evaluation pass ${pct(avg(r,"quality_eval_pass_rate_pct"))}; escalation ${pct(avg(r,"escalation_rate_pct"))}. Escalation: ${windowComparison(r,"escalation_rate_pct",avg,"points")} ${escalationFocus(r)}`, "Review sampled escalations and return-policy answers jointly; do not infer that every non-escalated answer was correct."],
     ["Spend & budget",`${spend} selected-period inference spend; ${usd(cpr(r))} per 1,000 requests. Daily spend: ${windowComparison(r,"spend_usd")} ${budget} ${tokenFocus(r)}`, "Agree a usage budget and alert threshold; jointly test input efficiency while protecting answer quality."],
     ["Value beyond the flagship","If Northstar wishes to explore a common AI foundation across its brands, shared tooling and reusable integrations may reduce duplicated effort while preserving brand autonomy. "+tcoSummary(),"Jointly assess the current tool inventory and cost baseline. If the value case is supported, consider a small Willow & Thread pilot at Northstar’s discretion."]
   ]:[
     ["Production reliability",`${av} mean daily availability; ${er} request-weighted errors. Availability: ${windowComparison(r,"availability_pct",avg,"points")} Error rate: ${windowComparison(r,"error_rate_pct",weighted,"points")}`, "Agree service-level objectives, alerting and measurement definitions; no contractual SLA was supplied."],
     ["Workload & scalability",`${fmt(sum(r,"requests"))} requests and ${fmt(sum(r,"total_tokens"))} tokens. Daily requests: ${windowComparison(r,"requests")} Peak selected-day requests: ${fmt(Math.max(...r.map(x=>x.requests)))}. ${tokenFocus(r)}`, "Test promotion traffic bursts, autoscaling and rollback; jointly test shorter prompts and relevant RAG context against quality and latency before rollout."],
     ["Latency performance",`Mean daily P50 ${fmt(avg(r,"p50_latency_ms"))} ms; P95 ${fmt(avg(r,"p95_latency_ms"))} ms. P50: ${windowComparison(r,"p50_latency_ms")} P95: ${windowComparison(r,"p95_latency_ms")}`, "Agree latency targets and validate with request-level histograms; mean daily percentiles are not pooled percentiles."],
-    ["Grounding & evaluation",`Grounding ${pct(avg(r,"grounded_answer_rate_pct"))}; eval pass ${pct(avg(r,"quality_eval_pass_rate_pct"))}; escalation ${pct(avg(r,"escalation_rate_pct"))}. Grounding: ${windowComparison(r,"grounded_answer_rate_pct",avg,"points")} Evaluation: ${windowComparison(r,"quality_eval_pass_rate_pct",avg,"points")}`, "Expand brand-specific policy and catalog evaluations; confirm sample size, coverage and human review."],
+    ["Grounding & evaluation",`Grounding ${pct(avg(r,"grounded_answer_rate_pct"))}; eval pass ${pct(avg(r,"quality_eval_pass_rate_pct"))}; escalation ${pct(avg(r,"escalation_rate_pct"))}. Grounding: ${windowComparison(r,"grounded_answer_rate_pct",avg,"points")} Evaluation: ${windowComparison(r,"quality_eval_pass_rate_pct",avg,"points")} ${escalationFocus(r)}`, "Expand brand-specific policy and catalog evaluations; confirm sample size, coverage and human review."],
     ["Operational risks & remediation",`${r.filter(x=>x.operational_note).length} recorded operational notes in the selected period. The original case includes a catalog-sync issue, promotion traffic burst and RAG refresh. Notes are not a complete incident log.`, "Validate refresh isolation, rollback, burst capacity and post-change quality checks; agree ownership and escalation procedures."],
     ["Shared foundation & brand autonomy","Explore reusable model serving, connector patterns, evaluation infrastructure and monitoring with separate brand prompts, retrieval scope, access controls and telemetry. "+tcoSummary(),"Together assess integration feasibility, isolation, quality and latency; retain existing service desks and brand-specific workflows unless Northstar elects to change them."]
   ]);
@@ -193,11 +193,68 @@ function renderTokens(r){
     <p class="muted">Counts come from the supplied CSV, and derived ratios use period totals (not averages of daily ratios). Cost per million is blended observed usage spend, not the price of input or output tokens. Token share is not spend share. The CSV has no per-intent or prompt-component breakdown; measure actual token reductions, cost and quality through a controlled test.</p>`;
 }
 
+// Reported daily escalation rates; count estimates require an explicit, unverified denominator.
+function escalationStats(r){
+  const tickets=sum(r,'tier1_tickets'),rate=avg(r,'escalation_rate_pct');
+  const estimated=r.reduce((n,x)=>n+x.tier1_tickets*x.escalation_rate_pct/100,0);
+  return {tickets,rate,estimated,weighted:tickets?100*estimated/tickets:null};
+}
+function escalationFocus(r){
+  const s=escalationStats(r);
+  return `Mean daily escalation ${pct(s.rate)}; estimated ${fmt(s.estimated)} escalations if the rate applies to Tier-1 tickets. Actual count and denominator not supplied. Monitor handoff reasons and protect safe escalation.`;
+}
+function escalationTrend(r,estimated){
+  const title=estimated?'Estimated escalations per day · assumption':'Daily escalation rate · CSV';
+  const values=r.map(x=>estimated?x.tier1_tickets*x.escalation_rate_pct/100:x.escalation_rate_pct);
+  const max=Math.max(...values,1),W=440,H=155,L=60,R=15,T=12,B=26;
+  const X=j=>L+(W-L-R)*(r.length===1?.5:j/(r.length-1)),Y=v=>T+(H-T-B)*(1-v/max);
+  const value=v=>estimated?'~'+fmt(v):pct(v,1);
+  const ticks=[0,max/2,max];
+  return `<article class="panel token-trend"><h3>${title}</h3><strong>${value(values.at(-1))}</strong><div class="muted">Last selected day · ${esc(r.at(-1).date)}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} from ${esc(r[0].date)} to ${esc(r.at(-1).date)}">${ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9e1e7"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${value(v)}</text>`).join('')}<polyline points="${values.map((v,j)=>X(j)+','+Y(v)).join(' ')}" fill="none" stroke="#146d75" stroke-width="2.5" stroke-linejoin="round"/>${values.map((v,j)=>`<circle cx="${X(j)}" cy="${Y(v)}" r="3" fill="#146d75" tabindex="0" aria-label="${esc(r[j].date)}: ${value(v)}"><title>${esc(r[j].date)}: ${value(v)}</title></circle>`).join('')}<text x="${L}" y="${H-5}">${esc(r[0].date.slice(5))}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${esc(r.at(-1).date.slice(5))}</text></svg></article>`;
+}
+function renderEscalations(r){
+  const s=escalationStats(r),n=Math.min(7,Math.floor(r.length/2));
+  const a=n?escalationStats(r.slice(0,n)):null,b=n?escalationStats(r.slice(-n)):null;
+  const change=n?b.rate-a.rate:null, countChange=n&&a.estimated>0?100*(b.estimated-a.estimated)/a.estimated:null, volumeChange=n&&a.tickets>0?100*(b.tickets-a.tickets)/a.tickets:null;
+  const sign=(v,suffix)=>v===null?'N/A':(v>=0?'+':'')+fmt(v,1)+suffix;
+  const min=Math.min(...r.map(x=>x.escalation_rate_pct)),max=Math.max(...r.map(x=>x.escalation_rate_pct));
+  const earliest=x=>r.find(y=>y.escalation_rate_pct===x).date;
+  const assessment=n?((change<0?'The reported escalation rate fell. ':change>0?'The reported escalation rate rose. ':'The reported escalation rate was unchanged. ')+(change<0&&countChange!==null&&countChange<0&&volumeChange>0?'In the Tier-1 denominator scenario, estimated handoff workload also fell while ticket volume grew. ':'' )+'Validate actual handoff counts and reasons before attributing the change to model quality or automation.'):'Select at least two reporting days to compare escalation rates and the illustrative count.';
+  $('escalationUsage').innerHTML=`<div class="sectionhead"><div><h2>Escalations &amp; human handoff</h2></div><span class="tag">Selected reporting period</span></div>
+    <p class="muted">An escalation is a support interaction passed to a person or another support level. The CSV provides daily escalation rates, not the actual number of escalations or the population used to calculate the rate.</p>
+    <div class="metric-grid token-grid">${[
+      cards('Mean daily escalation rate',pct(s.rate),'CSV daily rates averaged equally'),
+      cards('Escalation rate change',sign(change,' pp'),n?'First vs last '+n+' selected days':'Select at least two days'),
+      cards('Highest daily rate',pct(max,1),earliest(max)),
+      cards('Lowest daily rate',pct(min,1),earliest(min))
+    ].join('')}</div>
+    <div class="callout"><strong>Estimated counts · illustrative denominator:</strong> Assume each day's escalation rate applies to that day's Tier-1 tickets. The actual denominator and actual counts are unknown. This is a workload-planning example, not a measured ticket count. Escalations are not the same as all nonautomated tickets.</div>
+    <div class="metric-grid token-grid">${[
+      cards('Estimated escalations','~'+fmt(s.estimated),'Sum of daily Tier-1 tickets × daily rate ÷ 100'),
+      cards('Tier-1 ticket volume',fmt(s.tickets),'Assumed count-estimation denominator'),
+      cards('Estimated weighted rate',s.weighted===null?'N/A':pct(s.weighted),'Estimated escalations ÷ tickets × 100'),
+      cards('Estimated count change',sign(countChange,'%'),n?'First vs last '+n+' selected days':'Select at least two days')
+    ].join('')}</div>
+    <div class="token-trends">${escalationTrend(r,false)}${escalationTrend(r,true)}</div>
+    <h3 class="token-subheading">First vs last reporting window</h3>
+    ${n?`<div class="tablewrap"><table><thead><tr><th>Metric</th><th>First ${n} days</th><th>Last ${n} days</th><th>Change</th></tr></thead><tbody>
+      <tr><td>Mean daily escalation rate (CSV)</td><td>${pct(a.rate,2)}</td><td>${pct(b.rate,2)}</td><td>${sign(change,' pp')}</td></tr>
+      <tr><td>Tier-1 tickets (CSV)</td><td>${fmt(a.tickets)}</td><td>${fmt(b.tickets)}</td><td>${sign(volumeChange,'%')}</td></tr>
+      <tr><td>Estimated escalations (assumed denominator)</td><td>~${fmt(a.estimated)}</td><td>~${fmt(b.estimated)}</td><td>${sign(countChange,'%')}</td></tr>
+    </tbody></table></div>`:'<p class="muted">Select at least two reporting days for a nonoverlapping comparison.</p>'}
+    <div class="token-insights">
+      <article class="panel"><h3>What the data suggests</h3><p>${assessment}</p><p>Lower handoff rates may indicate improved self-service, but do not prove that every customer received a correct resolution. Compare grounding, evaluation pass rate, CSAT and repeat contacts before interpreting fewer escalations as better outcomes.</p></article>
+      <article class="panel"><h3>Reduce avoidable escalations, protect safe handoffs</h3><ul><li>Capture reason codes: missing product or policy knowledge, low confidence, complex exceptions, customer request and system failure.</li><li>Improve retrieval and prompt instructions for frequent, eligible intents; test with brand-specific examples.</li><li>Maintain human handoff for safety, exceptions and customer requests. Do not force automation merely to lower the escalation rate.</li><li>Track actual handoff counts, eligible interaction denominator, handoff latency, repeat contacts and post-handoff resolution.</li></ul></article>
+    </div>
+    <div class="callout"><strong>Validation before rollout:</strong> Northstar CX and Engineering should agree what counts as an escalation, validate actual count data, review sampled handoffs and jointly test improvements without degrading safe human support.</div>
+    <p class="muted">Count estimate = sum of Tier-1 tickets × escalation rate / 100 for each selected daily row. Example for the first selected day: ${fmt(r[0].tier1_tickets)} × ${pct(r[0].escalation_rate_pct,1)} = approximately ${fmt(r[0].tier1_tickets*r[0].escalation_rate_pct/100)} escalations under the assumption. Round only for display. Percentage-point (pp) change = last mean rate minus first mean rate. Actual counts, reason codes and denominator are unavailable; no staffing, revenue or cost savings are inferred.</p>`;
+}
+
 function render(){
   if(!data.length)return;
   const r=rows();$("startLabel").textContent=r[0].date;$("endLabel").textContent=r.at(-1).date;
   $("status").textContent=`${loadName} · ${r.length} of ${data.length} reporting days · ${r[0].deployment}`;
-  $("status").classList.remove("error");renderOverview(r);renderPersona(r);renderTokens(r);renderShared();
+  $("status").classList.remove("error");renderOverview(r);renderPersona(r);renderTokens(r);renderEscalations(r);renderShared();
 }
 
 $('start').addEventListener('input',()=>{if(+$('start').value>+$('end').value)$('end').value=$('start').value;render()});

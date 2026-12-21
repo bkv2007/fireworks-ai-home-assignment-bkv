@@ -12,7 +12,8 @@ Northstar Retail Group — AI Deployment Strategist case study.
 2. The supplied synthetic dataset loads automatically. No installation, login, API key or file upload is required.
 3. Select Account Management, Engineering or Leadership to review the six insights for that persona.
 4. Adjust the date-range sliders or select a reporting-period preset. The operational KPIs, charts and health score update for the selected period.
-5. Review the shared risk register, four-brand expansion pipeline, dependencies, decisions and action tracker.
+5. Review **Token usage & efficiency** and **Escalations & human handoff** for usage trends, optimization scenarios, measured escalation rates and explicitly assumed escalation counts.
+6. Review the shared risk register, four-brand expansion pipeline, dependencies, decisions and action tracker.
 
 For offline or local review, follow the [setup and run instructions](deliverable-1/README.md). The [dashboard design and score methodology](deliverable-1/DESIGN.md) describes the calculations, assumptions and limitations.
 
@@ -22,7 +23,7 @@ All Northstar data in this case study is synthetic; proposed brand profiles and 
 
 **[Launch the customer-facing dashboard](https://bkv2007.github.io/fireworks-ai-home-assignment-bkv/deliverable-2/)**
 
-Switch between VP of Customer Experience and VP of Engineering, explore reported outcomes and selected-period metrics, enter a proposed monthly budget, review joint risks and the expansion plan. No installation or login required. See [setup and run instructions](deliverable-2/README.md) and [design methodology](deliverable-2/DESIGN.md).
+Switch between VP of Customer Experience and VP of Engineering, explore reported outcomes and selected-period metrics, enter a proposed monthly budget, review token efficiency, escalation trends and illustrative handoff counts, and explore joint risks and the expansion plan. No installation or login required. See [setup and run instructions](deliverable-2/README.md) and [design methodology](deliverable-2/DESIGN.md).
 
 ## Deliverable 3 — Executive Business Review (EBR)
 

@@ -95,11 +95,11 @@ function customerInsights(r){
     ["Automation & adoption",`${fmt(sum(r,"requests"))} inference requests across ${r.length} reporting days. Automation: ${autoChange} Request volume: ${windowComparison(r,"requests")}`, "Review remaining high-volume Tier-1 intents and confirm which can safely be automated."],
     ["Customer experience",`Average handle time ${effort} minutes; CSAT ${cs} points. Handle time: ${windowComparison(r,"avg_handle_time_min")} CSAT: ${cChange}`, "Validate ticket mix and survey response counts; protect the human handoff experience."],
     ["Answer quality & escalations",`Grounding ${pct(avg(r,"grounded_answer_rate_pct"))}; evaluation pass ${pct(avg(r,"quality_eval_pass_rate_pct"))}; escalation ${pct(avg(r,"escalation_rate_pct"))}. Escalation: ${windowComparison(r,"escalation_rate_pct",avg,"points")}`, "Review sampled escalations and return-policy answers jointly; do not infer that every non-escalated answer was correct."],
-    ["Spend & budget",`${spend} selected-period inference spend; ${usd(cpr(r))} per 1,000 requests. Daily spend: ${windowComparison(r,"spend_usd")} ${budget}`, "Agree a usage budget and alert threshold before any new-brand traffic is enabled."],
+    ["Spend & budget",`${spend} selected-period inference spend; ${usd(cpr(r))} per 1,000 requests. Daily spend: ${windowComparison(r,"spend_usd")} ${budget} ${tokenFocus(r)}`, "Agree a usage budget and alert threshold; jointly test input efficiency while protecting answer quality."],
     ["Value beyond the flagship","If Northstar wishes to explore a common AI foundation across its brands, shared tooling and reusable integrations may reduce duplicated effort while preserving brand autonomy. "+tcoSummary(),"Jointly assess the current tool inventory and cost baseline. If the value case is supported, consider a small Willow & Thread pilot at Northstar’s discretion."]
   ]:[
     ["Production reliability",`${av} mean daily availability; ${er} request-weighted errors. Availability: ${windowComparison(r,"availability_pct",avg,"points")} Error rate: ${windowComparison(r,"error_rate_pct",weighted,"points")}`, "Agree service-level objectives, alerting and measurement definitions; no contractual SLA was supplied."],
-    ["Workload & scalability",`${fmt(sum(r,"requests"))} requests and ${fmt(sum(r,"total_tokens"))} tokens. Daily requests: ${windowComparison(r,"requests")} Peak selected-day requests: ${fmt(Math.max(...r.map(x=>x.requests)))}.`, "Test promotion traffic bursts and confirm autoscaling and rollback behavior before broader rollout."],
+    ["Workload & scalability",`${fmt(sum(r,"requests"))} requests and ${fmt(sum(r,"total_tokens"))} tokens. Daily requests: ${windowComparison(r,"requests")} Peak selected-day requests: ${fmt(Math.max(...r.map(x=>x.requests)))}. ${tokenFocus(r)}`, "Test promotion traffic bursts, autoscaling and rollback; jointly test shorter prompts and relevant RAG context against quality and latency before rollout."],
     ["Latency performance",`Mean daily P50 ${fmt(avg(r,"p50_latency_ms"))} ms; P95 ${fmt(avg(r,"p95_latency_ms"))} ms. P50: ${windowComparison(r,"p50_latency_ms")} P95: ${windowComparison(r,"p95_latency_ms")}`, "Agree latency targets and validate with request-level histograms; mean daily percentiles are not pooled percentiles."],
     ["Grounding & evaluation",`Grounding ${pct(avg(r,"grounded_answer_rate_pct"))}; eval pass ${pct(avg(r,"quality_eval_pass_rate_pct"))}; escalation ${pct(avg(r,"escalation_rate_pct"))}. Grounding: ${windowComparison(r,"grounded_answer_rate_pct",avg,"points")} Evaluation: ${windowComparison(r,"quality_eval_pass_rate_pct",avg,"points")}`, "Expand brand-specific policy and catalog evaluations; confirm sample size, coverage and human review."],
     ["Operational risks & remediation",`${r.filter(x=>x.operational_note).length} recorded operational notes in the selected period. The original case includes a catalog-sync issue, promotion traffic burst and RAG refresh. Notes are not a complete incident log.`, "Validate refresh isolation, rollback, burst capacity and post-change quality checks; agree ownership and escalation procedures."],
@@ -124,11 +124,80 @@ function renderShared(){
   renderExpansion();renderActions();
   $("caveats").innerHTML=`<p><strong>Data source:</strong> supplied synthetic flagship daily CSV, August 1–31, 2026. Case narrative reports 70% Tier-1 coverage, 35% lower average handle time and +12 CSAT points; pre-launch baselines are not supplied. These original case claims are independent of filters and alternate uploads.</p><p>Requests, tokens, tickets and spend are summed. Automation = automated Tier-1 tickets ÷ Tier-1 tickets. Errors are weighted by daily requests (assumed denominator). Availability, latency, CSAT, handle time, grounding, evaluation pass and escalation use arithmetic means of daily summaries because underlying counts or distributions were not supplied. Daily P50/P95 averages are not period-wide percentiles. Quality rates do not establish correctness on every query. First/last comparisons use up to seven nonoverlapping days per window. Rate changes are percentage-point differences; other changes are relative unless marked points.</p><p>Inference spend is usage spend, not a complete customer cost. Unit cost = spend ÷ requests × 1,000. The 30-day spend pace = selected-day average spend × 30; it assumes constant usage and excludes taxes, additional services and discounts. Any entered budget is a proposed comparison only; actual budget and contractual SLA are not supplied.</p><p>The TCO comparison uses hypothetical four-brand costs for the same scope and usage. It includes modeled overlapping tools, integration upkeep, evaluation, monitoring, equal inference allowance and one-time transition; existing support-platform contracts, actual expenses, taxes and CX labor savings are not supplied or estimated. Values are editable planning assumptions, not measured savings. Negative savings are possible. </p><p>Brand profiles, support volumes, suggested deployment architecture, joint owners and dates are illustrative planning inputs. The expansion section and joint actions are fixed to the original case, even when another CSV is loaded. Operational notes are not a complete incident log.</p>`;
 }
+// Token counts and costs use the same selected CSV rows as the other KPIs.
+function tokenStats(r){
+  const input=sum(r,'input_tokens'),output=sum(r,'output_tokens'),total=sum(r,'total_tokens'),requests=sum(r,'requests'),spend=sum(r,'spend_usd');
+  const mix=input+output, consistent=total===mix;
+  return {input,output,total,requests,spend,mix,consistent,
+    inputShare:mix?100*input/mix:null,outputShare:mix?100*output/mix:null,
+    inputPer:requests?input/requests:null,outputPer:requests?output/requests:null,totalPer:requests?total/requests:null,
+    cost:total?spend/total*1e6:null};
+}
+const tokenPct=(n,d=1)=>n===null?'N/A':pct(n,d);
+const tokenNumber=(n,d=0)=>n===null?'N/A':fmt(n,d);
+const tokenDollars=n=>n===null?'N/A':usd(n);
+function tokenChange(r,metric){
+  const n=Math.min(7,Math.floor(r.length/2));
+  if(!n)return null;
+  const first=tokenStats(r.slice(0,n)),last=tokenStats(r.slice(-n));
+  const a=first[metric],b=last[metric];
+  return a!==null&&b!==null&&a>0?100*(b-a)/a:null;
+}
+const tokenSigned=n=>n===null?'N/A':(n>=0?'+':'')+pct(n,1);
+function tokenFocus(r){
+  const t=tokenStats(r);
+  return t.inputShare===null?'No token volume to assess in the selected period.':
+    tokenPct(t.inputShare)+' of input/output token volume is input; '+tokenNumber(t.totalPer)+' tokens/request. '+(t.input>t.output?'Review prompt and retrieved context efficiency.':'Review prompt and response length together.');
+}
+function tokenTrend(r,key,title,units){
+  const val=x=>key==='totalPer'?x.total_tokens/x.requests:x[key];
+  const values=r.map(val),max=Math.max(...values,1),W=440,H=155,L=60,R=15,T=12,B=26;
+  const X=j=>L+(W-L-R)*(r.length===1?.5:j/(r.length-1)),Y=v=>T+(H-T-B)*(1-v/max);
+  const point=v=>units==='million'?fmt(v/1e6,1)+'M':fmt(v);
+  const ticks=[0,max/2,max];
+  return `<article class="panel token-trend"><h3>${title}</h3><strong>${point(values.at(-1))}</strong><div class="muted">Last selected day · ${esc(r.at(-1).date)}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} from ${esc(r[0].date)} to ${esc(r.at(-1).date)}">${ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9e1e7"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${point(v)}</text>`).join('')}<polyline points="${values.map((v,j)=>X(j)+','+Y(v)).join(' ')}" fill="none" stroke="#146d75" stroke-width="2.5" stroke-linejoin="round"/>${values.map((v,j)=>`<circle cx="${X(j)}" cy="${Y(v)}" r="3" fill="#146d75" tabindex="0" aria-label="${esc(r[j].date)}: ${fmt(v)}"><title>${esc(r[j].date)}: ${fmt(v)}</title></circle>`).join('')}<text x="${L}" y="${H-5}">${esc(r[0].date.slice(5))}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${esc(r.at(-1).date.slice(5))}</text></svg></article>`;
+}
+function renderTokens(r){
+  const t=tokenStats(r),n=Math.min(7,Math.floor(r.length/2));
+  const growth=tokenChange(r,'total'),reqGrowth=tokenChange(r,'requests'),spendGrowth=tokenChange(r,'spend'),perChange=tokenChange(r,'totalPer');
+  const comp=t.mix?`<div class="token-mix" role="img" aria-label="Input ${tokenPct(t.inputShare)}, output ${tokenPct(t.outputShare)}"><span style="width:${t.inputShare}%"></span><span style="width:${t.outputShare}%"></span></div><div class="token-mix-labels"><span><i></i> Input ${tokenPct(t.inputShare)}</span><span><i></i> Output ${tokenPct(t.outputShare)}</span></div>`:'<p class="muted">No token volume for a breakdown.</p>';
+  const assessment=t.input>t.output?
+    `Input tokens represent ${tokenPct(t.inputShare)} of the input/output mix. Review system prompts, conversation history and retrieved product/policy context first. A high input share is a signal to investigate, not proof that tokens are wasted.`:
+    'Review both input and output length for efficiency; the token split alone does not establish waste.';
+  const comparable=n&&[growth,reqGrowth,spendGrowth,perChange].every(v=>v!==null);
+  const interpretation=comparable&&reqGrowth>0&&Math.abs(growth-reqGrowth)<=2&&Math.abs(perChange)<=2&&Math.abs(spendGrowth-growth)<=2?
+    'In this selected period, token and spend growth broadly track request growth; tokens per request are nearly flat. Higher demand appears to be the main driver, not larger requests.':
+    'Compare token volume, request volume, spend and tokens per request to distinguish workload growth from changes in request size or cost.';
+  const optimization=t.consistent&&t.total>0&&t.input>0?`<div class="tablewrap"><table><thead><tr><th>Test scenario</th><th>Fewer input tokens</th><th>Total tokens reduced</th><th>New tokens/request</th></tr></thead><tbody>${[10,20].map(rate=>{const saved=t.input*rate/100;return `<tr><td>${rate}% shorter input</td><td>${fmt(saved)}</td><td>${pct(saved/t.total*100,1)}</td><td>${tokenNumber(t.requests?(t.total-saved)/t.requests:null)}</td></tr>`}).join('')}</tbody></table></div><p class="muted">Illustrative only: same request count, output length and quality. Input tokens saved = input × reduction; total reduction = saved ÷ total; new tokens/request = (total − saved) ÷ requests. These are not measured savings or promised targets. Actual dollar savings require input/output pricing and cache billing data, which are not supplied.</p>`:'<p class="muted">Input reduction scenarios require nonzero input counts and consistent total tokens.</p>';
+  $('tokenUsage').innerHTML=`<div class="sectionhead"><div><h2>Token usage &amp; efficiency</h2></div><span class="tag">Selected reporting period</span></div>
+    <p class="muted">Tokens are pieces of text processed by the model. Input includes prompts, conversation history and retrieved context; output is the model's generated answer.</p>
+    ${!t.consistent?'<div class="callout">CSV check: input + output does not equal reported total. Mix uses input + output; total metrics use reported total. Optimization scenarios are unavailable.</div>':''}
+    <div class="metric-grid token-grid">${[
+      cards('Total tokens',fmt(t.total),'Reported token counts summed'),
+      cards('Input tokens',fmt(t.input),tokenPct(t.inputShare)+' of input + output'),
+      cards('Output tokens',fmt(t.output),tokenPct(t.outputShare)+' of input + output'),
+      cards('Tokens per request',tokenNumber(t.totalPer),'Total tokens ÷ requests'),
+      cards('Input / request',tokenNumber(t.inputPer),'Input tokens ÷ requests'),
+      cards('Output / request',tokenNumber(t.outputPer),'Output tokens ÷ requests'),
+      cards('Effective cost / 1M tokens',tokenDollars(t.cost),'Inference spend ÷ total tokens × 1M'),
+      cards('Token volume change',tokenSigned(growth),n?'First vs last '+n+' selected days':'Select at least two days')
+    ].join('')}</div>
+    <div class="token-breakdown"><h3>Input and output mix</h3>${comp}</div>
+    <div class="token-trends">${tokenTrend(r,'total_tokens','Daily token consumption','million')}${tokenTrend(r,'totalPer','Daily tokens per request','count')}</div>
+    <div class="token-insights">
+      <article class="panel"><h3>Demand &amp; cost insight</h3><p>${n?'First vs last '+n+' selected days: requests '+tokenSigned(reqGrowth)+', tokens '+tokenSigned(growth)+', spend '+tokenSigned(spendGrowth)+', tokens/request '+tokenSigned(perChange)+'.':'Select at least two days to compare trends.'}</p><p>${interpretation}</p></article>
+      <article class="panel"><h3>Input optimization opportunity</h3><p>${assessment}</p><ul><li>Remove repeated instructions and examples; retain essential brand and safety rules.</li><li>Retrieve fewer, more relevant RAG passages; deduplicate and trim irrelevant context.</li><li>Summarize older conversation turns; preserve customer details and policy exceptions.</li><li>Evaluate prompt caching for repeated stable prefixes where supported. Caching may reduce billed work or latency, but does not itself shorten prompts.</li></ul></article>
+    </div>
+    <h3 class="token-subheading">Potential impact of shorter prompts and context</h3>${optimization}
+    <div class="callout"><strong>Validation before rollout:</strong> Northstar and Fireworks should jointly test shorter prompts and relevant context, compare usage costs with agreed quality, grounding, escalation, customer satisfaction and latency targets, and only adopt changes that protect the customer experience.</div>
+    <p class="muted">Counts come from the supplied CSV, and derived ratios use period totals (not averages of daily ratios). Cost per million is blended observed usage spend, not the price of input or output tokens. Token share is not spend share. The CSV has no per-intent or prompt-component breakdown; measure actual token reductions, cost and quality through a controlled test.</p>`;
+}
+
 function render(){
   if(!data.length)return;
   const r=rows();$("startLabel").textContent=r[0].date;$("endLabel").textContent=r.at(-1).date;
   $("status").textContent=`${loadName} · ${r.length} of ${data.length} reporting days · ${r[0].deployment}`;
-  $("status").classList.remove("error");renderOverview(r);renderPersona(r);renderShared();
+  $("status").classList.remove("error");renderOverview(r);renderPersona(r);renderTokens(r);renderShared();
 }
 
 $('start').addEventListener('input',()=>{if(+$('start').value>+$('end').value)$('end').value=$('start').value;render()});

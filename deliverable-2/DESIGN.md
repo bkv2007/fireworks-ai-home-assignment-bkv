@@ -46,3 +46,12 @@ Date sliders, presets, chart selectors, CSV upload and budget input affect selec
 ## Screenshots and validation
 
 Latest screenshot capture and full browser acceptance are pending. The hosted and standalone versions share the same customer-facing logic.
+
+## Token usage and efficiency (selected reporting period)
+
+- Total, input and output tokens: sum their original CSV columns; input/output mix = input or output ÷ (input + output). Average input, output and total tokens per request use summed tokens ÷ summed requests.
+- Blended effective cost per million tokens = summed inference spend ÷ summed reported total tokens × 1,000,000. This is not contracted input/output pricing; token share does not equal spend share.
+- Token, request and spend trends compare equal first and last nonoverlapping windows of up to seven reporting days. Tokens/request trend compares ratios of window totals. A zero comparison baseline or fewer than two selected days gives N/A.
+- High input share suggests investigating prompt instructions, RAG retrieval relevance, repeated context and history. It does not prove waste; test prompt changes and retain required brand policy, safety and grounding. Prompt caching may lower billed work/latency if supported but does not itself reduce input token count.
+- The 10% and 20% input-reduction examples are illustrative experiments, not measured outcomes: saved tokens = input × reduction, total reduction % = saved ÷ total × 100, new tokens/request = (total − saved) ÷ requests. Assume unchanged request count and output length; quality must be verified. No dollar savings estimate without actual input/output pricing and cache billing. The supplied data has no prompt-component or per-intent breakdown.
+- All token widgets respond to date selection and alternate CSV uploads. Token metrics are added for diagnosis and do not change the existing operational scoring or reported business outcomes.

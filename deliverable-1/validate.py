@@ -28,6 +28,10 @@ try:
         page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="networkidle")
         page.locator("#overview .score").wait_for()
         assert "789,563" in page.locator("#overview").inner_text()
+        tokens = page.locator("#tokenUsage")
+        for value in ("1,086,535,740", "825,126,138", "261,409,602", "75.9%", "$1.12", "+43.8%", "82,512,614"):
+            assert value in tokens.inner_text()
+        assert "83.9" in page.locator("#overview").inner_text()
         for tab in ("account", "engineering", "leadership"):
             page.locator(f'[data-tab="{tab}"]').click()
             assert page.locator("#persona .insights .panel").count() == 6
@@ -42,6 +46,8 @@ try:
             page.screenshot(path=str(SCREEN / f"{tab}.png"), full_page=True, animations="disabled")
         page.locator('[data-days="7"]').click()
         assert "789,563" not in page.locator("#overview").inner_text()
+        assert "289,052,600" in tokens.inner_text()
+        assert "First vs last 3 selected days" in tokens.inner_text()
         page.locator('[data-days="31"]').click()
         assert "789,563" in page.locator("#overview").inner_text()
         page.locator("#brandFilter").select_option("High")
@@ -57,8 +63,9 @@ try:
         page.goto((ROOT / "fireworks_internal_qbr.html").as_uri(), wait_until="load")
         page.locator("#overview .score").wait_for()
         assert "789,563" in page.locator("#overview").inner_text()
+        assert "1,086,535,740" in page.locator("#tokenUsage").inner_text()
         assert not errors, errors
         browser.close()
 finally:
     server.shutdown()
-print("PASS: local HTTP startup, source data totals, three persona views, date presets, filters, chart selector, CSV upload, standalone HTML, and screenshots.")
+print("PASS: local HTTP startup, source data totals, token metrics and optimization scenarios, three persona views, date presets, filters, chart selector, CSV upload, standalone HTML, and screenshots.")

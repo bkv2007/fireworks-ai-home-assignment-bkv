@@ -17,6 +17,8 @@ A single interactive dashboard for Fireworks account management, engineering and
 6. Review the shared top-three risks, expansion pipeline, internal dependencies, decisions and action tracker. Use the readiness and owner filters to narrow the planning tables.
 7. Expand the score methodology to review the weights, targets and calculations. See [DESIGN.md](DESIGN.md) for additional detail.
 
+Review the shared **Token usage & efficiency** section for input/output mix, token trends, cost per million tokens and illustrative input-reduction scenarios.
+
 No login, installation, API key, environment variable or CSV upload is required for the hosted demo.
 
 ## 2. Run locally

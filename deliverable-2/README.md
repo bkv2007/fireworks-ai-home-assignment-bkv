@@ -11,7 +11,8 @@ No login, API key, external library or CSV upload is required for the hosted dem
 3. Change the date sliders or use the reporting-period presets; hover or keyboard-focus chart points for daily values and notes.
 4. Optionally enter a proposed monthly usage budget and review the 30-day normalized spend pace in the CX insight. No approved budget was provided.
 5. Review joint risks and the editable TCO comparison. Compare equivalent four-brand scope with independent versus shared AI foundations; adjust the hypothetical tool, integration, evaluation, monitoring, inference and transition costs. Review optional pilot steps and next actions. Filter by proposed brand next step or joint owner.
-6. Review measurement methodology and caveats. See [DESIGN.md](DESIGN.md).
+6. Review the shared **Token usage & efficiency** section for input/output mix, token trends, cost per million tokens and illustrative input-reduction scenarios.
+7. Review measurement methodology and caveats. See [DESIGN.md](DESIGN.md).
 
 ## Run locally
 

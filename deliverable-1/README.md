@@ -90,3 +90,9 @@ See [DESIGN.md](DESIGN.md) for the detailed health score, definitions and assump
 - This is a static review prototype without authentication, a backend or persistent storage. Use synthetic data only; do not upload confidential customer information.
 - Local HTTP startup was not independently browser-tested; the hosted and standalone options use the same dashboard logic.
 
+## Lifecycle, evaluation and expansion decisions
+
+The proposed roadmap and evaluation plan are planning sections, independent of the selected CSV reporting dates and alternative uploads. No new observed metrics, changes to aggregation, actual commitments, thresholds or operational health score calculations are introduced. Month six is a joint value checkpoint with a validated next-quarter plan. Sample representative conversations and targeted escalations/edge cases; hold out evaluation cases from training, preserve model/prompt/retrieval/evaluator versions and compare like-for-like. Starting pilot sample sizes (200 curated cases and 500 eligible conversations over at least two weeks) are proposed; agree coverage and extend if inconclusive. A zero-observed-critical-failure release gate does not guarantee absence of failures.
+The internal-only decision table distinguishes prompting, RAG, LoRA and full fine-tuning, including relative ongoing maintenance and controlled diagnostic tests. Stalled adoption is investigated through the eligible-to-resolved funnel, and expansion rankings can change with verified business value, sponsorship and readiness. Collect request-level events, actual escalation denominators, cost-to-serve and relationship/commercial evidence before upgrading the provisional score.
+
+The proposed numerical pilot gates match the EBR (slide 8). The deployment strategist coordinates the ongoing account plan; customer-approved service, business and budget objectives supersede illustrative targets.
